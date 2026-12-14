@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combo Master Super Carros</title>
+<meta name="claude:search" content="Landing page do Combo Master do Salão Super Carros em Gramado: drive de Porsche Boxster, ingresso do salão, simulador de Fórmula 1 e foto digital pela metade do preço. O Porsche 3D fica em cena e muda de posição a cada rolagem: oferta, itens inclusos em volta do carro visto de cima, manifesto com imagens em camadas, estrada vermelha em perspectiva com o mapa real Gramado–Canela, galeria de fotos que nascem uma dentro da outra e final com os faróis acendendo.">
+<meta name="description" content="Combo Master: dirija um Porsche em Gramado e viva a experiência Super Carros completa. De R$594 por R$297.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="frames/f_001.webp?v=5">
+<style>
+/* VOICE  showroom noturno; o carro é o personagem e troca de posição a cada cena
+   IDEA   faixa diagonal vermelha da marca que vira a estrada; ficha técnica em volta do carro (ref. 911 Turbo)
+   TYPE   Anton (condensada pesada, sempre em caixa alta) para títulos e preços; Inter para texto corrido
+   GLASS  toda caixa sobre imagem é vidro: desfoque, brilho de borda, reflexo e grão
+   COLOUR preto frio #06060b + pintura camaleão (violeta, azul, ciano) tirada do Boxster S da Super Carros */
+:root{color-scheme:dark;--bg:#06060b;--bg2:#0c0b14;--line:#262438;--ink:#f5f4fa;--mute:#a3a1b5;
+  --plum:#1c0a33;--violet:#8b3ff0;--magenta:#c04ac0;--blue:#4a5cf0;--cyan:#b58cff; /* --cyan agora é o lilás de destaque (detalhes acesos) */
+  --paint:linear-gradient(115deg,var(--magenta) 0%,var(--violet) 42%,#6a4cf2 74%,var(--blue) 100%);
+  --paint-deep:linear-gradient(115deg,#4a1670 0%,#5a1e9c 45%,#3a2a9e 80%,#26308f 100%);
+  /* versão do gradiente para fundo de texto branco */
+  --paint-btn:linear-gradient(115deg,#b0399f 0%,#7f32e0 40%,#5d3fe0 72%,#3f4fd8 100%);
+  --glow-v:#8b3ff066;--glow-c:#6a5cf259;
+  --red:var(--violet);--red2:var(--cyan);
+  --display:Anton,Impact,"Arial Narrow",sans-serif;
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.disp{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.005em;line-height:1;margin:0;text-wrap:balance}
+a{color:inherit}
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 32px;border-radius:999px;background:var(--paint-btn);background-size:200% 100%;background-position:0 0;color:#fff;text-shadow:0 1px 2px #0006;font:400 19px/1 var(--display);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;white-space:nowrap;
+  box-shadow:0 10px 30px -10px var(--glow-v),0 0 0 1px #ffffff1f inset,inset 0 1px 0 #ffffff40;transition:transform .45s cubic-bezier(.2,.9,.2,1),box-shadow .45s,background-position .6s}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(120% 140% at 50% 120%,#5d3fe0,#7f32e0 45%,#b0399f 85%);transform:scaleY(0);transform-origin:50% 100%;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.btn::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;z-index:1;background:linear-gradient(105deg,transparent,#ffffff70,transparent);transform:skewX(-18deg) translateX(-120%);pointer-events:none}
+.btn .t{position:relative;z-index:2;display:block;height:1em;overflow:hidden}
+.btn .t span{display:block;height:1em;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.btn:hover{transform:translateY(-3px);background-position:100% 0;box-shadow:0 22px 44px -14px var(--glow-c),0 0 40px -10px var(--glow-v),inset 0 1px 0 #ffffff66}
+.btn:hover::after{transform:scaleY(1)}
+.btn:hover::before{animation:shine .8s cubic-bezier(.4,0,.2,1)}
+.btn:hover .t span{transform:translateY(-100%)}
+.btn:active{transform:translateY(0) scale(.97);transition-duration:.12s}
+.btn.live::before{animation:shine 1s cubic-bezier(.4,0,.2,1) 1.2s 3}
+@keyframes shine{to{transform:skewX(-18deg) translateX(480%)}}
+
+.btn:focus-visible,.ghost:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.ghost{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:999px;color:#fff;text-decoration:none;font-weight:600}
+.strike{text-decoration:line-through;text-decoration-thickness:2px;color:var(--mute)}
+.num{font-family:var(--display);font-weight:400}
+/* vidro */
+.glass{position:relative;isolation:isolate;border-radius:22px;
+  background:linear-gradient(140deg,#ffffff1f 0%,#8b3ff00f 40%,#4a5cf00a 65%,#b58cff14 100%);
+  -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
+  border:1px solid transparent;background-clip:padding-box;
+  box-shadow:inset 0 1px 0 #ffffff55,inset 0 -1px 0 #b58cff22,0 30px 80px -24px #000d,0 0 0 1px #ffffff1a}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:var(--noise);opacity:.07;mix-blend-mode:overlay;pointer-events:none}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;
+  background:radial-gradient(120% 60% at 10% -10%,#ffffff2e,transparent 55%),linear-gradient(115deg,transparent 42%,#ffffff12 48%,transparent 56%)}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:max(5vw,16px)}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);background:linear-gradient(#06060be6,#06060b00)}
+.top img{height:40px;width:auto;display:block}
+.top nav{display:flex;gap:24px;font:400 15px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.top nav a{text-decoration:none}.top nav a.on,.top nav a:hover{color:#fff}
+.top nav a.on{color:var(--cyan)}
+.top .wa{font-size:14px;color:var(--mute);text-decoration:none}.top .wa b{color:#fff}
+.prog{position:fixed;left:0;top:0;height:2px;background:var(--paint);width:0;z-index:61}
+@media(max-width:900px){.top nav{display:none}}
+@media(max-width:820px){.top{justify-content:center;padding:12px 16px}.top .wa{display:none}.top img{height:34px}}
+</style>
+<div class="prog" id="prog"></div>
+<div id="vhprobe" aria-hidden="true"></div>
+<nav class="dots" id="dots" aria-label="Etapas da oferta"></nav>
+<header class="top">
+  <a href="https://www.supercarros.com.br/" aria-label="Salão Super Carros"><img src="assets/logo-supercarros.svg" alt="Super Carros" width="177" height="54"></a>
+  <a class="wa" href="https://api.whatsapp.com/send?phone=5554981400063" target="_blank" rel="noopener">Dúvidas? <b>(54) 98140-0063</b></a>
+</header>
+
+<!-- ============ PALCO PRINCIPAL ============ -->
+<style>
+#exp{position:relative;height:1350vh;background:var(--bg)}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
+.layer{position:absolute;inset:0;pointer-events:none}
+#car{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+#road{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:0}
+.band{position:absolute;left:50%;top:50%;width:190vmax;height:30vh;z-index:1;
+  background:linear-gradient(180deg,transparent 0 38%,#ffffff2e 46%,#ffffff0a 52%,transparent 60%),
+    linear-gradient(90deg,#4a1670 0%,#5b1fa3 32%,#3d2aa2 64%,#2b3a9e 84%,#4a1670 100%);
+  box-shadow:0 0 80px -10px var(--glow-v),0 0 160px -40px var(--glow-c);border-block:1px solid #ffffff26;
+  transform:translate(-50%,-50%) rotate(-14deg);will-change:transform,width,height}
+.grid{position:absolute;inset:0;z-index:0;background:
+  radial-gradient(60% 45% at 50% 0%,#2a1a5a55 0%,transparent 70%),
+  radial-gradient(38% 32% at 50% 55%,#8b3ff02e 0%,#4a5cf014 45%,transparent 75%),
+  radial-gradient(ellipse at 50% 55%,#14122a 0%,var(--bg) 65%)}
+.beams{z-index:0;mix-blend-mode:screen;background:
+  linear-gradient(118deg,transparent 0 12%,#8b3ff014 16%,transparent 24%),
+  linear-gradient(118deg,transparent 0 22%,#b58cff0f 25%,transparent 31%),
+  linear-gradient(118deg,transparent 0 34%,#c04ac00c 37%,transparent 44%);
+  -webkit-mask-image:radial-gradient(90% 80% at 0% 0%,#000 0%,transparent 70%);mask-image:radial-gradient(90% 80% at 0% 0%,#000 0%,transparent 70%)}
+#exp .stage::after,#fin .stage::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:var(--noise);opacity:.05;mix-blend-mode:overlay}
+.rings{position:absolute;left:50%;top:50%;width:min(86vh,86vw);aspect-ratio:1;translate:-50% -50%;z-index:2;opacity:0}
+.rings i{position:absolute;inset:var(--i);border:1px solid #ffffff1f;border-radius:50%}
+.rings i:nth-child(1){--i:0}.rings i:nth-child(2){--i:14%;border-style:dashed;border-color:#8b3ff055}.rings i:nth-child(3){--i:30%}
+.scene{position:absolute;inset:0;z-index:10;pointer-events:none;opacity:0;visibility:hidden}
+.scene.on{visibility:visible}
+.scene a,.scene button{pointer-events:auto}
+
+/* cena 0: oferta */
+.offer{position:absolute;left:clamp(32px,9vw,190px);top:84px;bottom:28px;width:min(560px,40vw);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.seal{display:inline-flex;gap:12px;align-items:center;background:var(--paint-btn);color:#fff;text-shadow:0 1px 2px #0006;font:400 17px/1 var(--display);letter-spacing:.05em;text-transform:uppercase;padding:10px 14px}
+.seal i{font-style:normal;opacity:.55}
+.offer h1{font-size:clamp(60px,min(7.2vw,13vh),136px);line-height:.95;margin:clamp(10px,1.8vh,18px) 0 clamp(8px,1.4vh,14px);letter-spacing:-.005em}
+.offer .sub{font:500 clamp(17px,min(1.45vw,2.7vh),23px)/1.38 Inter,sans-serif;color:#fafafa;margin:0 0 clamp(12px,2.6vh,26px);max-width:28ch;text-wrap:balance}
+.price{display:flex;align-items:baseline;gap:16px;line-height:.86}
+.price .was{font:400 30px var(--display);color:var(--mute);text-decoration:line-through;text-decoration-thickness:3px}
+.price .now{font:400 clamp(58px,min(6vw,11vh),100px) var(--display)}
+.inst{color:#c9c9cf;font-size:15px;margin:6px 0 clamp(16px,3vh,28px)}.inst b{color:#fff}
+.cue{position:absolute;left:50%;bottom:22px;translate:-50% 0;font:400 13px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:8px}
+.cue span{width:1px;height:34px;background:linear-gradient(#fff,transparent);animation:cue 1.6s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* cena 1: inclusos */
+.s1head{position:absolute;left:clamp(24px,5vw,96px);top:96px;width:min(300px,20vw)}
+.s1head h2{font-size:clamp(40px,min(4.4vw,8vh),80px);line-height:.98}
+.s1head p{color:var(--mute);margin:12px 0 0;font-size:15px;max-width:28ch}
+@media(max-height:760px){.s1head p{display:none}}
+.spec{position:absolute;width:min(300px,21vw);opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s}
+.spec.on{opacity:1;transform:none}
+.spec .k{font:400 clamp(38px,6.4vh,64px)/1 var(--display);color:transparent;-webkit-text-stroke:1.5px #ffffff59;display:block;margin-bottom:-6px}
+.spec.main .k{-webkit-text-stroke-color:var(--cyan)}
+.spec h3{font-size:clamp(22px,min(2.2vw,3.8vh),38px);line-height:1.02;margin:0 0 10px}
+.spec p{margin:0;color:#d4d4d8;font-size:clamp(13px,1.9vh,15px);line-height:1.42}
+.spec .pr{display:inline-block;margin-top:6px;font:400 clamp(18px,2.8vh,24px) var(--display);color:var(--mute)}
+.spec.l{right:calc(50% + min(22vh,14vw));text-align:right}
+.spec.r{left:calc(50% + min(22vh,14vw))}
+
+.leads{position:absolute;inset:0;z-index:9;width:100%;height:100%;overflow:visible}
+.leads path{fill:none;stroke:#ffffff59;stroke-width:1.5}
+.leads circle{fill:var(--cyan);filter:drop-shadow(0 0 6px var(--cyan))}
+
+
+
+
+/* cena 2: manifesto */
+.cards{position:absolute;inset:0;z-index:6;pointer-events:none}
+.cards figure{position:absolute;left:50%;top:50%;margin:0;width:var(--w);aspect-ratio:var(--ar);opacity:0;will-change:transform,opacity;box-shadow:0 30px 60px -20px #000c}
+.cards img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9) contrast(1.05)}
+.mani{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(1180px,90vw);text-align:center}
+.mani h2{font-size:clamp(20px,1.8vw,28px);color:var(--cyan);letter-spacing:.04em;margin-bottom:22px}
+.mani p{font:400 clamp(56px,8.4vw,150px)/1 var(--display);text-transform:uppercase;letter-spacing:.005em;margin:0;text-wrap:balance;text-shadow:0 4px 30px #000,0 0 2px #000}
+.mani .lead{font:500 clamp(18px,1.6vw,24px)/1.45 Inter,sans-serif;text-transform:none;color:#e4e4e7;max-width:40ch;margin:24px auto 0;text-shadow:0 2px 18px #000;opacity:0;transition:opacity .5s}
+.mani .lead.on{opacity:1}
+.mani p span{opacity:.14;transition:opacity .25s}
+.mani p span.lit{opacity:1}
+.mani .end{margin-top:30px;opacity:0;transition:opacity .4s}.mani .end.on{opacity:1}
+
+/* cena 3: como funciona */
+
+
+.odo{font:400 clamp(70px,7.4vw,124px)/1 var(--display);letter-spacing:.01em;margin-top:6px;font-variant-numeric:tabular-nums}
+
+
+
+
+
+
+
+
+.mapbg{position:absolute;left:0;top:0;bottom:0;width:48vw;z-index:1;opacity:0;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent 100%),linear-gradient(180deg,transparent 4%,#000 16%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#000 55%,transparent 100%),linear-gradient(180deg,transparent 4%,#000 16%);mask-composite:intersect}
+.mapbg svg{width:100%;height:100%;display:block}
+.mapbg .route{fill:none;stroke:#fff;stroke-width:12;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 14px var(--cyan)) drop-shadow(0 0 30px var(--violet))}
+.mapbg .routeb{fill:none;stroke:var(--violet);stroke-width:30;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
+.mapbg .pin{fill:#fff;stroke:var(--cyan);stroke-width:8}
+.mapbg text{fill:#fff;font:400 46px var(--display);letter-spacing:.06em}
+.mapbg text.cap{font-size:34px;fill:#d4d4d8}
+.flag{position:absolute;width:44px;height:30px;background:conic-gradient(#fff 25%,#000 0 50%,#fff 0 75%,#000 0) 0 0/11px 11px;border-left:2px solid #fff}
+.steps{position:absolute;right:max(4vw,16px);top:50%;translate:0 -46%;width:min(400px,29vw);display:grid;gap:14px}
+.step{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:18px;padding:20px 22px;border-radius:20px;opacity:.5;transition:opacity .35s,transform .35s;transform:translateX(14px)}
+.step.on{opacity:1;transform:none}
+.step .n{font:400 72px/1 var(--display);color:#fff;margin-top:-6px}
+.step h3{font-size:34px;margin:0 0 6px}
+.step h3{color:#fff}
+.step p{margin:0;color:#fff;font-size:15px}
+/* cartão final em vidro */
+.veil{position:absolute;inset:0;z-index:30;display:grid;place-items:center;padding:16px;opacity:0;visibility:hidden;
+  background:#05050866;-webkit-backdrop-filter:blur(var(--b,0px)) saturate(140%);backdrop-filter:blur(var(--b,0px)) saturate(140%)}
+.veil.on{visibility:visible}
+.deal{width:min(560px,100%);padding:30px 32px 30px;border-radius:30px;text-align:center;transform:scale(var(--s,.94));pointer-events:auto;
+  box-shadow:inset 0 1px 0 #ffffff55,inset 0 -1px 0 #b58cff22,0 40px 100px -30px #5a1fa8aa,0 0 0 1px #ffffff1a}
+.deal .edge{position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:var(--paint);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:.7}
+.deal .price .now,.dock .now{background:linear-gradient(100deg,#ffffff 0%,#e6d8ff 45%,var(--cyan) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.deal h2{font-size:clamp(56px,6vw,88px);line-height:.98;margin:14px 0 4px}
+.deal .sub{color:#e4e4e7;margin:0 0 18px;font-size:16px}
+.deal ul{list-style:none;margin:0 0 18px;padding:0;text-align:left;border-top:1px solid #ffffff26}
+.deal li{display:flex;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px solid #ffffff1f;font-size:15px}
+.deal li span:last-child{font:400 19px var(--display);color:#c9c9cf;text-decoration:line-through;text-decoration-thickness:2px}
+.deal .price{justify-content:center}
+.deal .inst{margin:10px 0 20px}
+.deal .btn{width:100%}
+
+@media(max-width:820px){
+  .beams{display:none}
+  .band{box-shadow:0 0 60px -10px var(--glow-v)}
+  .offer{top:max(66px,8.5vh);bottom:auto;left:16px;right:16px;width:auto;text-align:center;justify-content:flex-start;align-items:center}
+  .seal{font-size:14px;padding:8px 11px}
+  .offer h1{font-size:clamp(50px,min(15vw,9.6vh),84px);line-height:.98;margin:min(14px,1.6vh) 0 min(10px,1.2vh)}
+  .offer .sub{font-size:clamp(14px,2.1vh,16px);margin:0 0 min(14px,1.6vh);max-width:32ch}
+  .offer .price{justify-content:center}
+  .price .now{font-size:clamp(44px,7.6vh,64px)}.price .was{font-size:clamp(18px,2.8vh,22px)}
+  .inst{margin:min(8px,1vh) 0 min(14px,1.8vh);font-size:13px}
+  .offer .btn{min-height:50px;font-size:17px;padding:0 24px}
+  .cue{display:none}
+  .mani .end{display:none}
+  .veil{padding:10px}
+  .deal{padding:18px 18px 18px;border-radius:24px}
+  .deal .seal{font-size:13px;padding:7px 10px}
+  .deal h2{font-size:clamp(36px,6.4vh,52px);margin:10px 0 4px}
+  .deal .sub{font-size:13px;margin-bottom:10px}
+  .deal ul{margin-bottom:10px}
+  .deal li{padding:6px 2px;font-size:13px}.deal li span:last-child{font-size:16px}
+  .deal .price .now{font-size:clamp(44px,7vh,58px)}.deal .price .was{font-size:18px}
+  .deal .inst{margin:6px 0 12px;font-size:12px}
+  .deal .btn{min-height:50px;font-size:17px}
+  .s1head{top:80px;right:16px;width:auto}.s1head h2{font-size:clamp(36px,6.4vh,58px)}.s1head p{display:none}
+  .leads{display:none}
+
+  .mani p{font-size:clamp(44px,min(15vw,8.6vh),84px)}
+  .mani h2{font-size:17px;margin-bottom:12px}
+  .mani .lead{font-size:15px;margin-top:14px}
+  .mani{top:46%}
+
+  .mapbg{width:100%;-webkit-mask-image:none;mask-image:none}
+  .deal{padding:24px 20px}
+}
+</style>
+
+<style>
+/* ===== celular / toque: paradas, revelação por tempo, menos blur (só com html.touch) ===== */
+#vhprobe{position:fixed;left:0;top:0;width:1px;height:100svh;visibility:hidden;pointer-events:none}
+.sheet{display:contents}
+.dots,.hint{display:none}
+.touch .stop{position:absolute;left:0;width:1px;height:1px;pointer-events:none}
+.touch #exp{height:650vh}.touch #prova{height:400vh}.touch #fin{height:200vh}
+.touch .stage{height:var(--svh,100svh)}
+.touch .leads{display:none}
+/* inclusos: os 4 juntos numa folha */
+.touch .sheet{display:grid;grid-template-columns:1fr 1fr;gap:6px;position:absolute;left:12px;right:12px;bottom:calc(var(--dockh,74px) + 14px);padding:8px;border-radius:20px;
+  background:linear-gradient(140deg,#1a1626f2,#0d0b14eb);box-shadow:inset 0 1px 0 #ffffff40,0 0 0 1px #ffffff1a,0 24px 60px -20px #000d}
+.touch .spec{position:relative;left:auto!important;right:auto!important;top:auto!important;width:auto;text-align:left!important;padding:10px 12px;border-radius:14px;background:#ffffff08;
+  opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s cubic-bezier(.2,.9,.2,1);transition-delay:0s}
+.touch #s1.read .spec{opacity:1;transform:none;transition-delay:calc(var(--i) * 90ms)}
+.touch .spec .k{font-size:22px;margin:0;-webkit-text-stroke-width:1px}
+.touch .spec h3{font-size:clamp(16px,2.6vh,19px);margin:2px 0 2px}
+.touch .spec p{display:none}
+.touch .spec .pr{font-size:16px;margin-top:2px}
+.touch .s1head{top:max(70px,9vh)}
+/* manifesto: acende tudo por tempo */
+.touch .mani p span{opacity:.14;transition:opacity .28s;transition-delay:0s}
+.touch #s2.read .mani p span{opacity:1;transition-delay:calc(var(--i) * 70ms)}
+.touch .mani .lead{opacity:0;transition:opacity .5s}
+.touch #s2.read .mani .lead{opacity:1;transition-delay:.75s}
+/* como funciona: os 3 juntos */
+.touch .steps{left:12px;right:12px;width:auto;top:auto;bottom:calc(var(--dockh,74px) + 14px);translate:none;gap:6px}
+.touch .step{grid-template-columns:34px 1fr;gap:10px;padding:10px 14px;border-radius:16px;align-items:center;transform:translateY(10px);opacity:0;
+  -webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(140deg,#16161cf0,#0b0b10e6);transition:opacity .4s,transform .4s cubic-bezier(.2,.9,.2,1)}
+.touch #s3.read .step{opacity:1;transform:none;transition-delay:calc(var(--i) * 110ms)}
+.touch .step .n{font-size:34px;margin:0}
+.touch .step h3{font-size:19px;margin:0}
+.touch .step p{font-size:13px;line-height:1.35}
+.touch #mapbg .route,.touch #mapbg .routeb{transition:none}
+.touch #mapbg.drawn .route,.touch #mapbg.drawn .routeb{stroke-dashoffset:0!important;transition:stroke-dashoffset 1.6s ease-in-out .25s}
+.touch #mapbg #endPin,.touch #mapbg #endTxt{transition:opacity .3s}
+.touch #mapbg.drawn #endPin,.touch #mapbg.drawn #endTxt{opacity:1;transition-delay:1.8s}
+/* desfoque só onde é barato */
+.touch .veil{-webkit-backdrop-filter:none;backdrop-filter:none;background:#06060bd9}
+.touch .dock{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(140deg,#1f1830f5,#100d1af0)}
+/* prova social: foto abre por tempo, com transform */
+.touch .ph{clip-path:none!important;transform-origin:50% 36%;transform:scale(.36);border-radius:22px;opacity:0;
+  transition:transform .7s cubic-bezier(.65,0,.25,1),border-radius .7s,opacity .35s}
+.touch .ph.peek{opacity:1}
+.touch .ph.open{transform:none;border-radius:0;opacity:1}
+.touch .ph:first-child{transform:none;opacity:1;border-radius:0}
+/* indicador de etapas e dica */
+.touch .dots{display:flex;flex-direction:column;position:fixed;right:2px;top:50%;translate:0 -50%;z-index:56;opacity:0;pointer-events:none;transition:opacity .3s}
+.touch .dots.show{opacity:1;pointer-events:auto}
+.dots button{width:44px;height:32px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
+.dots button i{width:7px;height:7px;border-radius:50%;background:#ffffff59;transition:background .3s,transform .3s}
+.dots button.on i{background:var(--cyan);transform:scale(1.35);box-shadow:0 0 10px var(--cyan)}
+.dots button:focus-visible{outline:3px solid #fff;outline-offset:-6px;border-radius:10px}
+.touch .hint{display:block;position:fixed;left:50%;bottom:22px;translate:-50% 0;z-index:56;padding:9px 16px;border-radius:999px;font-size:13px;color:#fff;
+  background:#1f1830e6;box-shadow:0 0 0 1px #ffffff26;transition:opacity .4s,transform .4s;pointer-events:none}
+.touch .hint.gone{opacity:0;transform:translateY(12px)}
+@media (prefers-reduced-motion:reduce){.touch .spec,.touch .step,.touch .mani p span,.touch .ph{transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+<section id="exp" aria-label="Combo Master">
+  <div class="stage" id="stage">
+    <div class="grid layer"></div>
+    <div class="beams layer" aria-hidden="true"></div>
+    <div class="band" id="band"></div>
+    <div class="mapbg" id="mapbg" aria-hidden="true">
+      <svg viewBox="1426 -2467 1990 1990" preserveAspectRatio="xMinYMid slice">
+        <g transform="rotate(-90)">
+          <image href="assets/mapa-gramado-canela.webp" x="0" y="0" width="2910" height="3316" preserveAspectRatio="none"/>
+          <path class="routeb" id="routeB" d="M909.6 1566.7 L914.3 1573.2 L916.7 1576.5 L915.9 1577.4 L915.7 1578.3 L915.3 1579.2 L914.9 1580.3 L914.9 1581.5 L915.8 1583.4 L917.1 1584.5 L918.5 1585.0 L920.2 1584.9 L922.4 1584.5 L924.6 1583.1 L927.8 1581.0 L932.3 1577.0 L935.6 1573.8 L944.5 1563.5 L947.6 1560.5 L950.7 1558.0 L955.3 1554.9 L959.9 1552.5 L963.8 1551.0 L967.7 1550.0 L971.9 1549.3 L975.7 1549.2 L981.5 1549.5 L986.5 1550.0 L1003.6 1552.3 L1013.0 1553.4 L1038.6 1556.8 L1052.7 1558.4 L1080.8 1562.5 L1086.1 1563.1 L1091.5 1563.6 L1096.1 1563.9 L1100.8 1563.8 L1105.5 1563.4 L1111.0 1562.3 L1116.4 1560.7 L1119.5 1559.5 L1124.0 1557.3 L1132.7 1553.1 L1139.7 1549.6 L1146.5 1546.6 L1150.1 1545.4 L1154.8 1544.5 L1165.7 1543.0 L1173.3 1542.0 L1179.8 1540.5 L1185.2 1538.9 L1194.9 1536.0 L1198.3 1535.0 L1207.3 1532.3 L1211.5 1531.2 L1216.5 1530.1 L1218.9 1529.4 L1225.4 1527.9 L1234.9 1525.6 L1238.9 1524.7 L1243.6 1523.3 L1248.2 1521.8 L1255.1 1519.2 L1257.2 1518.5 L1262.5 1516.9 L1276.4 1512.7 L1284.1 1510.9 L1289.6 1510.0 L1293.2 1509.7 L1298.0 1509.6 L1302.5 1510.1 L1307.4 1510.8 L1311.9 1511.9 L1316.5 1513.3 L1322.5 1515.8 L1330.9 1519.7 L1336.0 1522.0 L1341.5 1524.2 L1344.9 1525.5 L1350.2 1526.6 L1357.3 1527.7 L1366.5 1528.8 L1372.4 1529.8 L1375.9 1530.6 L1379.5 1531.7 L1387.8 1534.2 L1391.7 1534.6 L1394.5 1534.5 L1399.2 1534.4 L1400.7 1534.3 L1407.1 1534.2 L1409.9 1534.3 L1412.5 1534.5 L1419.4 1535.4 L1427.5 1536.5 L1433.9 1537.6 L1438.0 1538.4 L1439.3 1538.7 L1446.7 1540.6 L1464.4 1546.3 L1465.0 1546.5 L1468.5 1547.7 L1471.5 1548.7 L1480.9 1551.9 L1493.6 1556.7 L1497.0 1558.0 L1506.8 1562.3 L1509.1 1563.2 L1514.7 1565.2 L1518.1 1566.1 L1523.0 1567.4 L1534.0 1570.1 L1537.4 1571.4 L1540.5 1572.8 L1543.6 1574.6 L1547.8 1577.8 L1558.2 1586.1 L1564.0 1590.4 L1568.0 1592.8 L1571.7 1594.0 L1574.7 1594.8 L1578.1 1595.6 L1579.4 1595.7 L1582.6 1596.0 L1586.0 1595.9 L1590.9 1595.4 L1594.5 1594.6 L1597.6 1593.8 L1600.6 1592.9 L1603.3 1591.9 L1614.3 1588.2 L1624.1 1584.7 L1637.4 1580.8 L1642.6 1578.1 L1647.1 1574.9 L1650.9 1571.5 L1654.9 1566.9 L1658.6 1561.3 L1661.1 1557.4 L1663.7 1552.1 L1666.9 1547.9 L1669.2 1545.2 L1671.6 1542.9 L1674.6 1540.9 L1677.0 1539.5 L1679.7 1538.4 L1681.9 1537.7 L1686.0 1536.8 L1690.0 1536.9 L1692.7 1537.1 L1699.0 1538.7 L1702.2 1539.8 L1707.0 1542.1 L1712.8 1545.3 L1723.1 1550.8 L1727.5 1553.3 L1737.2 1558.9 L1742.5 1561.8 L1746.0 1563.7 L1751.5 1566.9 L1756.3 1570.0 L1768.6 1577.8 L1770.3 1578.7 L1772.1 1579.8 L1775.4 1581.1 L1778.7 1582.2 L1786.4 1584.8 L1800.0 1589.2 L1810.1 1592.7 L1812.0 1593.3 L1816.1 1594.2 L1819.4 1595.1 L1821.1 1595.3 L1822.6 1595.2 L1823.9 1594.9 L1825.3 1594.0 L1828.1 1588.9 L1830.4 1585.3 L1831.1 1584.1 L1831.8 1583.1 L1832.9 1579.9 L1842.2 1562.0 L1845.7 1563.2 L1857.0 1553.8 L1858.9 1552.8 L1861.7 1552.3 L1865.4 1552.2 L1904.0 1550.8 L1931.9 1551.0 L1931.8 1566.8 L1962.5 1568.1 L1989.0 1568.1 L1990.9 1568.2 L1991.0 1568.7 L1991.2 1569.1 L1991.6 1569.5 L1992.1 1569.8 L1992.6 1570.0 L1993.2 1569.9 L1993.8 1569.7 L1994.3 1569.3 L1994.6 1568.8 L1994.7 1568.2 L1998.4 1568.3 L2011.8 1568.7 L2027.8 1568.8 L2064.6 1568.5 L2063.6 1613.9 L2063.6 1619.6"/>
+          <path class="route" id="routeDraw" d="M909.6 1566.7 L914.3 1573.2 L916.7 1576.5 L915.9 1577.4 L915.7 1578.3 L915.3 1579.2 L914.9 1580.3 L914.9 1581.5 L915.8 1583.4 L917.1 1584.5 L918.5 1585.0 L920.2 1584.9 L922.4 1584.5 L924.6 1583.1 L927.8 1581.0 L932.3 1577.0 L935.6 1573.8 L944.5 1563.5 L947.6 1560.5 L950.7 1558.0 L955.3 1554.9 L959.9 1552.5 L963.8 1551.0 L967.7 1550.0 L971.9 1549.3 L975.7 1549.2 L981.5 1549.5 L986.5 1550.0 L1003.6 1552.3 L1013.0 1553.4 L1038.6 1556.8 L1052.7 1558.4 L1080.8 1562.5 L1086.1 1563.1 L1091.5 1563.6 L1096.1 1563.9 L1100.8 1563.8 L1105.5 1563.4 L1111.0 1562.3 L1116.4 1560.7 L1119.5 1559.5 L1124.0 1557.3 L1132.7 1553.1 L1139.7 1549.6 L1146.5 1546.6 L1150.1 1545.4 L1154.8 1544.5 L1165.7 1543.0 L1173.3 1542.0 L1179.8 1540.5 L1185.2 1538.9 L1194.9 1536.0 L1198.3 1535.0 L1207.3 1532.3 L1211.5 1531.2 L1216.5 1530.1 L1218.9 1529.4 L1225.4 1527.9 L1234.9 1525.6 L1238.9 1524.7 L1243.6 1523.3 L1248.2 1521.8 L1255.1 1519.2 L1257.2 1518.5 L1262.5 1516.9 L1276.4 1512.7 L1284.1 1510.9 L1289.6 1510.0 L1293.2 1509.7 L1298.0 1509.6 L1302.5 1510.1 L1307.4 1510.8 L1311.9 1511.9 L1316.5 1513.3 L1322.5 1515.8 L1330.9 1519.7 L1336.0 1522.0 L1341.5 1524.2 L1344.9 1525.5 L1350.2 1526.6 L1357.3 1527.7 L1366.5 1528.8 L1372.4 1529.8 L1375.9 1530.6 L1379.5 1531.7 L1387.8 1534.2 L1391.7 1534.6 L1394.5 1534.5 L1399.2 1534.4 L1400.7 1534.3 L1407.1 1534.2 L1409.9 1534.3 L1412.5 1534.5 L1419.4 1535.4 L1427.5 1536.5 L1433.9 1537.6 L1438.0 1538.4 L1439.3 1538.7 L1446.7 1540.6 L1464.4 1546.3 L1465.0 1546.5 L1468.5 1547.7 L1471.5 1548.7 L1480.9 1551.9 L1493.6 1556.7 L1497.0 1558.0 L1506.8 1562.3 L1509.1 1563.2 L1514.7 1565.2 L1518.1 1566.1 L1523.0 1567.4 L1534.0 1570.1 L1537.4 1571.4 L1540.5 1572.8 L1543.6 1574.6 L1547.8 1577.8 L1558.2 1586.1 L1564.0 1590.4 L1568.0 1592.8 L1571.7 1594.0 L1574.7 1594.8 L1578.1 1595.6 L1579.4 1595.7 L1582.6 1596.0 L1586.0 1595.9 L1590.9 1595.4 L1594.5 1594.6 L1597.6 1593.8 L1600.6 1592.9 L1603.3 1591.9 L1614.3 1588.2 L1624.1 1584.7 L1637.4 1580.8 L1642.6 1578.1 L1647.1 1574.9 L1650.9 1571.5 L1654.9 1566.9 L1658.6 1561.3 L1661.1 1557.4 L1663.7 1552.1 L1666.9 1547.9 L1669.2 1545.2 L1671.6 1542.9 L1674.6 1540.9 L1677.0 1539.5 L1679.7 1538.4 L1681.9 1537.7 L1686.0 1536.8 L1690.0 1536.9 L1692.7 1537.1 L1699.0 1538.7 L1702.2 1539.8 L1707.0 1542.1 L1712.8 1545.3 L1723.1 1550.8 L1727.5 1553.3 L1737.2 1558.9 L1742.5 1561.8 L1746.0 1563.7 L1751.5 1566.9 L1756.3 1570.0 L1768.6 1577.8 L1770.3 1578.7 L1772.1 1579.8 L1775.4 1581.1 L1778.7 1582.2 L1786.4 1584.8 L1800.0 1589.2 L1810.1 1592.7 L1812.0 1593.3 L1816.1 1594.2 L1819.4 1595.1 L1821.1 1595.3 L1822.6 1595.2 L1823.9 1594.9 L1825.3 1594.0 L1828.1 1588.9 L1830.4 1585.3 L1831.1 1584.1 L1831.8 1583.1 L1832.9 1579.9 L1842.2 1562.0 L1845.7 1563.2 L1857.0 1553.8 L1858.9 1552.8 L1861.7 1552.3 L1865.4 1552.2 L1904.0 1550.8 L1931.9 1551.0 L1931.8 1566.8 L1962.5 1568.1 L1989.0 1568.1 L1990.9 1568.2 L1991.0 1568.7 L1991.2 1569.1 L1991.6 1569.5 L1992.1 1569.8 L1992.6 1570.0 L1993.2 1569.9 L1993.8 1569.7 L1994.3 1569.3 L1994.6 1568.8 L1994.7 1568.2 L1998.4 1568.3 L2011.8 1568.7 L2027.8 1568.8 L2064.6 1568.5 L2063.6 1613.9 L2063.6 1619.6"/>
+          <circle class="pin" cx="914" cy="1563" r="20"/>
+          <circle class="pin" id="endPin" cx="2069" cy="1620" r="20" opacity="0"/>
+        </g>
+        <text x="1503" y="-834">SUPER</text>
+        <text x="1503" y="-786">CARROS</text>
+        <text class="cap" x="1503" y="-742">AV. DAS</text>
+        <text class="cap" x="1503" y="-706">HORTÊNSIAS</text>
+        <text x="1620" y="-2114" text-anchor="middle" id="endTxt" opacity="0">CANELA</text>
+      </svg>
+    </div>
+    <canvas id="road" aria-hidden="true"></canvas>
+    <div class="rings" id="rings"><i></i><i></i><i></i></div>
+    <canvas id="car" aria-hidden="true"></canvas>
+    <div class="cards" id="cards" aria-hidden="true"></div>
+    <svg class="leads" id="leads" aria-hidden="true"></svg>
+
+    <!-- CENA 0 · OFERTA -->
+    <div class="scene" data-s="0" id="s0">
+      <div class="offer">
+        <span class="seal">50% OFF <i>|</i> Economize R$297</span>
+        <h1>Combo <br>Master</h1>
+        <p class="sub">Dirija um Porsche em Gramado e viva a experiência Super Carros completa</p>
+        <div class="price"><span class="was">R$594</span><span class="now">R$297</span></div>
+        <p class="inst">4x de <b>R$74,25</b> sem juros ou <b>R$282,15</b> à vista</p>
+        <a class="btn live" href="https://www.supercarros.com.br/ingressos/combos/combo-master">Quero meu Combo Master</a>
+        <div class="hint" id="hint" aria-hidden="true">Deslize para ver o que está incluso<span></span></div>
+      </div>
+      <div class="cue">Role para conhecer<span></span></div>
+    </div>
+
+    <!-- CENA 1 · INCLUSOS -->
+    <div class="scene" data-s="1" id="s1">
+      <div class="s1head"><h2>O que está incluso</h2><p>Quatro experiências num só voucher. Cada item com o preço avulso do site oficial.</p></div>
+      <div class="sheet">
+      <div class="spec main l t" data-i="0" data-ax="-0.12" data-ay="0.05"><span class="k">01</span><h3>Drive de Porsche Boxster</h3><p>Você ao volante, com instrutor, na Av. das Hortênsias (Gramado–Canela)</p><span class="pr strike">R$440</span></div>
+      <div class="spec r t" data-i="1" data-ax="0.12" data-ay="-0.05"><span class="k">02</span><h3>Ingresso de visitação</h3><p>Acesso ao salão de superesportivos, todos os dias das 9h às 18h</p><span class="pr strike">R$99</span></div>
+      <div class="spec l b" data-i="2" data-ax="-0.13" data-ay="-0.14"><span class="k">03</span><h3>Simulador de Fórmula 1</h3><p>Sinta a adrenalina de um cockpit de F1</p><span class="pr strike">R$20</span></div>
+      <div class="spec r b" data-i="3" data-ax="0.13" data-ay="-0.24"><span class="k">04</span><h3>Foto digital</h3><p>O registro do seu momento ao volante</p><span class="pr strike">R$35</span></div>
+      </div>
+
+    </div>
+
+    <!-- CENA 2 · POR QUE -->
+    <div class="scene" data-s="2" id="s2">
+      <div class="mani">
+        <h2>A experiência mais completa pela metade do preço</h2>
+        <p id="maniText">Em vez de só olhar, assuma o volante.</p>
+        <div class="lead" id="maniLead">Entre, sinta o ronco do motor e dirija um Porsche numa das estradas mais bonitas da Serra Gaúcha. Tudo num só voucher, com metade do valor.</div>
+
+      </div>
+    </div>
+
+    <!-- CENA 3 · COMO FUNCIONA -->
+    <div class="scene" data-s="3" id="s3">
+
+
+      <div class="steps">
+        <div class="step glass" data-i="0"><div class="n">1</div><div><h3>Compre</h3><p>Compre o Combo Master no site oficial</p></div></div>
+        <div class="step glass" data-i="1"><div class="n">2</div><div><h3>Agende</h3><p>Agende seu drive online e garanta seu horário sem fila (só compras no site oficial)</p></div></div>
+        <div class="step glass" data-i="2"><div class="n">3</div><div><h3>Aproveite</h3><p>Apresente o voucher (impresso ou no celular) e aproveite</p></div></div>
+      </div>
+    </div>
+
+    <!-- cartão em vidro -->
+    <div class="veil" id="veil">
+      <div class="deal glass">
+        <i class="edge" aria-hidden="true"></i>
+        <span class="seal">50% OFF <i>|</i> Economize R$297</span>
+        <h2>Combo Master</h2>
+        <p class="sub">Dirija um Porsche em Gramado e viva a experiência Super Carros completa</p>
+        <ul>
+          <li><span>Drive de Porsche Boxster</span><span>R$440</span></li>
+          <li><span>Ingresso de visitação</span><span>R$99</span></li>
+          <li><span>Simulador de Fórmula 1</span><span>R$20</span></li>
+          <li><span>Foto digital</span><span>R$35</span></li>
+        </ul>
+        <div class="price"><span class="was">R$594</span><span class="now">R$297</span></div>
+        <p class="inst">4x de <b>R$74,25</b> sem juros ou <b>R$282,15</b> à vista</p>
+        <a class="btn" href="https://www.supercarros.com.br/ingressos/combos/combo-master">Quero meu Combo Master</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROVA SOCIAL: foto dentro de foto ============ -->
+<style>
+#prova{position:relative;height:620vh;background:#000}
+#prova .stage{background:#000}
+.ph{position:absolute;inset:0;overflow:hidden;will-change:clip-path}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1.06));will-change:transform}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#06060bd0 0%,#1c0a3366 45%,transparent 70%),linear-gradient(0deg,#06060bcc,transparent 40%)}
+.print{position:absolute;z-index:8;left:62%;top:50%;width:min(360px,30vw);translate:-50% -50%;padding:12px 12px 48px;background:#f4f4f2;box-shadow:0 40px 80px -20px #000;opacity:0;rotate:-4deg}
+.print img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.print span{position:absolute;left:14px;bottom:14px;font:400 20px var(--display);color:#111;letter-spacing:.04em;text-transform:uppercase}
+.ptxt{position:absolute;left:max(5vw,16px);bottom:clamp(110px,15vh,140px);z-index:10;width:min(620px,88vw)}
+.ptxt .tag{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.stars{display:flex;gap:4px}.stars svg{width:24px;height:24px;fill:#f5b400}
+.ptxt h2{font-size:clamp(56px,6.6vw,112px);line-height:.98}
+.ptxt p{font-size:clamp(17px,1.4vw,20px);color:#e4e4e7;margin:16px 0 0;max-width:44ch}
+.ptxt blockquote{margin:18px 0 0;font-size:clamp(17px,1.35vw,20px);line-height:1.5;color:#f4f4f5;max-width:52ch}
+.ptxt cite{display:block;margin-top:10px;font-style:normal;font-size:13px;color:#d4d4d8}
+.pstep{position:absolute;inset:auto 0 0 0;opacity:0;transform:translateY(20px);transition:opacity .45s,transform .45s}
+.pstep.on{opacity:1;transform:none}
+.pidx{position:absolute;right:max(5vw,16px);bottom:clamp(110px,15vh,140px);z-index:10;font:400 clamp(48px,5vw,80px)/1 var(--display);color:#fff}
+.pidx small{color:#ffffff66}
+@media(max-width:820px){.print{left:50%;top:34%;width:62vw}.ptxt{bottom:96px}.pidx{top:84px;bottom:auto;font-size:44px}
+  .ph::after{background:linear-gradient(0deg,#06060bee 0%,#1c0a3388 45%,transparent 75%)}}
+</style>
+<section id="prova" aria-label="Avaliações e fotos da experiência">
+  <div class="stage" id="pstage">
+    <div class="ph" data-i="0"><img src="assets/car-front34.webp" alt="Porsche Boxster S camaleão da Super Carros"></div>
+    <div class="ph" data-i="1"><img src="assets/salao-clientes.webp" alt="Clientes no salão de superesportivos" loading="lazy"></div>
+    <div class="ph" data-i="2"><img src="assets/sim-f1-real.webp" alt="Simulador de Fórmula 1" loading="lazy"></div>
+    <div class="ph" data-i="3"><img src="assets/car-interior.webp" alt="Interior do Porsche Boxster S" loading="lazy"></div>
+    <div class="ptxt">
+      <div class="pstep" data-i="0">
+        <div class="tag"><div class="stars" aria-label="5 estrelas"><svg viewBox="0 0 24 24"><path d="M12 17.3 5.8 21l1.6-7L2 9.2l7.2-.6L12 2l2.8 6.6 7.2.6-5.4 4.8 1.6 7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.3 5.8 21l1.6-7L2 9.2l7.2-.6L12 2l2.8 6.6 7.2.6-5.4 4.8 1.6 7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.3 5.8 21l1.6-7L2 9.2l7.2-.6L12 2l2.8 6.6 7.2.6-5.4 4.8 1.6 7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.3 5.8 21l1.6-7L2 9.2l7.2-.6L12 2l2.8 6.6 7.2.6-5.4 4.8 1.6 7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 17.3 5.8 21l1.6-7L2 9.2l7.2-.6L12 2l2.8 6.6 7.2.6-5.4 4.8 1.6 7z"/></svg></div></div>
+        <h2>Avaliação 5 estrelas dos clientes</h2>
+        <blockquote>“Excelente experiência. Tanto em pilotagem, quanto atendimento de modo geral. Pretendo voltar mais vezes com certeza. Até indico pra colegas e amigos pra que eles tenha essa experiência única, inesquecível e marcante.”<cite>Lucas Roberto Pinheiro, avaliação do Combo Master no site oficial</cite></blockquote>
+      </div>
+      <div class="pstep" data-i="1"><h2>Ingresso de visitação</h2><p>Acesso ao salão de superesportivos, todos os dias das 9h às 18h</p></div>
+      <div class="pstep" data-i="2"><h2>Simulador de Fórmula 1</h2><p>Sinta a adrenalina de um cockpit de F1</p></div>
+      <div class="pstep" data-i="3"><h2>Drive de Porsche Boxster</h2><p>Você ao volante, com instrutor, na Av. das Hortênsias (Gramado–Canela). E a foto digital: o registro do seu momento ao volante.</p></div>
+    </div>
+    <div class="pidx" aria-hidden="true"><span id="pidx">01</span><small>/04</small></div>
+  </div>
+</section>
+
+<style>
+/* ===== celular: avaliações em grade estática (desktop não usa) ===== */
+.touch #prova{height:auto;padding:64px 12px 40px}
+.touch #prova .stage{position:relative;height:auto;overflow:visible;display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  grid-template-areas:"t t" "a a" "b c" "d d"}
+.touch #prova .ptxt{display:contents}
+.touch #prova .pidx{display:none}
+.touch #prova .pstep{position:relative;inset:auto;opacity:1;transform:none;transition:none;z-index:3;pointer-events:none}
+.touch #prova .pstep[data-i="0"]{grid-area:t;padding:0 4px 14px}
+.touch #prova .pstep[data-i="0"] h2{font-size:clamp(40px,11vw,56px)}
+.touch #prova .pstep[data-i="0"] blockquote{font-size:16px;line-height:1.55;margin-top:14px}
+.touch #prova .pstep[data-i="1"]{grid-area:b}.touch #prova .pstep[data-i="2"]{grid-area:c}.touch #prova .pstep[data-i="3"]{grid-area:d}
+.touch #prova .pstep:not([data-i="0"]){align-self:end;padding:12px 12px 14px}
+.touch #prova .pstep:not([data-i="0"]) h2{font-size:21px;line-height:1.05}
+.touch #prova .pstep:not([data-i="0"]) p{font-size:12.5px;line-height:1.4;margin-top:6px;color:#fff}
+.touch #prova .pstep[data-i="3"] h2{font-size:26px}
+.touch #prova .pstep[data-i="3"] p{font-size:13.5px}
+.touch #prova .ph{position:relative;inset:auto;transform:none!important;opacity:1!important;border-radius:18px!important;transition:none;will-change:auto;min-height:0}
+.touch #prova .ph img{transform:none;will-change:auto}
+.touch #prova .ph[data-i="0"]{grid-area:a;aspect-ratio:4/3}
+.touch #prova .ph[data-i="1"]{grid-area:b;aspect-ratio:3/4}
+.touch #prova .ph[data-i="2"]{grid-area:c;aspect-ratio:3/4}
+.touch #prova .ph[data-i="3"]{grid-area:d;aspect-ratio:4/3}
+.touch #prova .ph::after{background:linear-gradient(0deg,#06060bf0 0%,#1c0a3380 38%,transparent 62%)}
+.touch #prova .ph[data-i="0"]::after{background:linear-gradient(0deg,#06060b66,transparent 40%)}
+</style>
+<!-- ============ INFORMAÇÕES + FAQ ============ -->
+<style>
+.info{padding:clamp(64px,9vw,120px) 0;background:var(--bg2);border-top:1px solid var(--line)}
+.info .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
+.info h2{font-size:clamp(44px,4.4vw,68px);margin-bottom:24px}
+.info ul{list-style:none;margin:0;padding:0}
+.info li{padding:15px 0;border-bottom:1px solid var(--line);color:#d4d4d8;display:flex;gap:12px}
+.info li::before{content:"";flex:0 0 6px;height:6px;margin-top:9px;background:var(--paint)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:16px 0;font:400 22px/1.1 var(--display);letter-spacing:.02em;text-transform:uppercase;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 26px/1 Inter;color:var(--mute);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 16px;color:#c9c9cf}
+@media(max-width:820px){.info .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="info" id="faq">
+  <div class="wrap">
+    <div>
+      <h2>Informações importantes</h2>
+      <ul>
+        <li>Voucher válido por 1 ano após a compra</li>
+        <li>O drive exige CNH válida e agendamento prévio</li>
+        <li>Visitação diária das 9h às 18h, sem agendamento</li>
+        <li>Crianças até 3 anos não pagam</li>
+        <li>Não válido para meia-entrada</li>
+        <li>Av. das Hortênsias, 4635, Carniel, Gramado/RS</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Perguntas frequentes</h2>
+      <details><summary>Preciso ter CNH?</summary><p>Sim, para o drive é obrigatória a CNH válida.</p></details>
+      <details><summary>Quanto tempo vale o voucher?</summary><p>1 ano após a compra.</p></details>
+      <details><summary>Preciso agendar?</summary><p>O drive sim (online, no site oficial). A visitação não.</p></details>
+      <details><summary>E se chover?</summary><p>Dá para reagendar ou pedir reembolso.</p></details>
+      <details><summary>Formas de pagamento?</summary><p>Pix, PayPal e cartões Visa, Master, Elo, Amex e Diners.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PALCO FINAL ============ -->
+<style>
+#fin{position:relative;height:280vh;background:#050508}
+#fin .stage{background:
+  radial-gradient(50% 18% at 50% 78%,#b58cff2e 0%,transparent 70%),
+  radial-gradient(45% 40% at 50% 62%,#8b3ff033 0%,transparent 72%),
+  radial-gradient(ellipse at 50% 70%,#15132a 0%,#050508 60%)}
+#fin .stage::before{content:"";position:absolute;left:10%;right:10%;top:62%;height:2px;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#b58cffaa 35%,#ffffffcc 50%,#8b3ff0aa 65%,transparent);filter:blur(1px);box-shadow:0 0 24px 2px #b58cff55}
+#fin .band{opacity:.95}
+#car2{position:absolute;inset:0;width:100%;height:100%;z-index:5}
+
+.ftxt{position:absolute;left:50%;bottom:clamp(20px,5vh,56px);translate:-50% 0;width:min(1100px,92vw);text-align:center;z-index:10;opacity:0}
+.ftxt h2{font-size:clamp(40px,min(5vw,8.6vh),88px);line-height:1}
+.ftxt p{color:#e4e4e7;margin:14px 0 22px;font-size:17px}
+.ftxt .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.ftxt .ghost{border-radius:999px}
+@media(max-width:820px){.ftxt{bottom:max(16px,2.5vh)}.ftxt h2{font-size:clamp(32px,5.6vh,44px)}.ftxt p{font-size:15px;margin:10px 0 14px}.ftxt .actions{gap:8px}.ftxt .ghost{font-size:13px;min-height:46px}.ftxt .btn{width:100%;min-height:52px}}
+</style>
+<section id="fin" aria-label="Garanta seu Combo Master">
+  <div class="stage" id="stage2">
+    <div class="band" id="band2"></div>
+    <canvas id="car2" aria-hidden="true"></canvas>
+    <div class="ftxt" id="ftxt">
+      <h2>Sua experiência a bordo de um Porsche começa aqui</h2>
+      <p>De R$594 por R$297, em até 4x de R$74,25 sem juros.</p>
+      <div class="actions">
+        <a class="btn" href="https://www.supercarros.com.br/ingressos/combos/combo-master">Garantir meu Combo Master</a>
+        <a class="ghost glass" href="https://api.whatsapp.com/send?phone=5554981400063" target="_blank" rel="noopener">Tire suas dúvidas no WhatsApp: (54) 98140-0063</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{padding:40px 0 130px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+footer img{height:36px;width:auto;opacity:.9}
+footer p{margin:6px 0}
+footer .credit{flex-basis:100%;font-size:12px;opacity:.7}
+.dock{position:fixed;left:50%;bottom:16px;z-index:55;display:flex;align-items:center;gap:22px;padding:9px 9px 9px 28px;border-radius:999px;transform:translate(-50%,170%);transition:transform .55s cubic-bezier(.2,.9,.2,1);max-width:calc(100vw - 24px)}
+.dock.show{transform:translate(-50%,0)}
+.dock .lbl{font-size:13px;color:#d4d4d8;line-height:1.2}
+.dock .was{font:400 24px/1 var(--display);color:#a1a1aa;text-decoration:line-through;text-decoration-thickness:2px}
+.dock .now{font:400 44px/1 var(--display)}
+.dock .sep{width:1px;height:34px;background:#ffffff30}
+.dock .m{display:none}
+.dock .btn{min-height:54px;flex-shrink:0}
+.dock .lbl{white-space:nowrap}
+.btn .t.s{display:none}
+
+
+
+@media(max-width:820px){.dock{left:10px;right:10px;bottom:10px;transform:translateY(170%);gap:10px;padding:7px 7px 7px 18px;justify-content:space-between;max-width:none}.dock.show{transform:none}.dock .d{display:none}.dock .m{display:block}.dock .m b{font:400 30px/1 var(--display);display:block}.dock .m small{display:block;color:#d4d4d8;font-size:11px;margin-top:3px}.dock .btn{min-height:48px;padding:0 18px;font-size:16px}.dock .btn .t.f{display:none}.dock .btn .t.s{display:block}}
+</style>
+<style>
+/* ===== celular: telas pequenas e baixas (iPhone SE/8 etc.) ===== */
+.touch .hint{position:static;translate:none;display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:min(14px,1.8vh);padding:0;background:none;box-shadow:none;border-radius:0;
+  font-size:12.5px;line-height:1.3;color:#ffffffb8;text-align:center;letter-spacing:.01em;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+.touch .hint span{width:9px;height:9px;border-right:2px solid var(--cyan);border-bottom:2px solid var(--cyan);rotate:45deg;animation:hintb 1.6s ease-in-out infinite}
+@keyframes hintb{0%,100%{translate:0 -2px;opacity:.5}50%{translate:0 3px;opacity:1}}
+.touch .hint.gone{opacity:0;transform:none}
+/* cabeçalho some nas seções corridas; pontos de etapa ficam no cabeçalho */
+.touch .top{transition:transform .35s,opacity .35s}
+.touch .top.off{transform:translateY(-110%);opacity:0;pointer-events:none}
+.touch .dots{flex-direction:row;top:12px;right:6px;translate:none;height:34px;align-items:center}
+.touch .dots button{width:17px;height:34px}
+.touch .dots button i{width:6px;height:6px}
+.touch .dots.off{opacity:0!important;pointer-events:none!important}
+/* rodapé fixo: sem quebra de linha */
+.touch .dock .m small{white-space:nowrap}
+@media(max-width:360px){
+  .touch .dock{padding-left:14px}.touch .dock .m b{font-size:26px}.touch .dock .m small{font-size:10px}.touch .dock .btn{padding:0 14px;font-size:15px}
+  .touch .ftxt .btn{font-size:15px;padding:0 14px}
+  .touch .seal{font-size:12px;padding:7px 9px}
+}
+/* telas baixas */
+@media(max-height:700px){
+  .touch .top{padding:9px 16px}.touch .top img{height:28px}
+  .touch .dots{top:6px;height:34px}
+  .touch .offer{top:52px}
+  .touch .offer h1 br{display:none}
+  .touch .offer h1{font-size:clamp(38px,min(12.4vw,9vh),58px);margin:8px 0 6px}
+  .touch .offer .sub{font-size:13.5px;margin-bottom:8px}
+  .touch .price .now{font-size:clamp(38px,7.4vh,52px)}
+  .touch .inst{margin:4px 0 10px;font-size:12px}
+  .touch .offer .btn{min-height:46px;font-size:16px}
+  .touch .s1head{top:54px}.touch .s1head h2{font-size:clamp(30px,6vh,44px)}
+  .touch .spec{padding:7px 10px}.touch .spec .k{font-size:17px}.touch .spec h3{font-size:14px;margin:1px 0}.touch .spec .pr{font-size:14px;margin-top:0}
+  .touch .sheet{gap:5px;padding:6px;bottom:calc(var(--dockh,74px) + 8px)}
+  .touch .steps{gap:5px;bottom:calc(var(--dockh,74px) + 8px)}
+  .touch .step{padding:7px 12px;grid-template-columns:28px 1fr}.touch .step .n{font-size:28px}.touch .step h3{font-size:16px}.touch .step p{font-size:12px;line-height:1.3}
+  .touch .mani p{font-size:clamp(38px,min(14vw,8.2vh),84px)}
+  .touch .deal{padding:12px 14px}
+  .touch .deal .seal{font-size:11px;padding:5px 8px}
+  .touch .deal h2{font-size:clamp(28px,5.6vh,40px);margin:6px 0 2px}
+  .touch .deal .sub{font-size:12px;margin-bottom:6px}
+  .touch .deal ul{margin-bottom:6px}.touch .deal li{padding:4px 2px;font-size:12px}.touch .deal li span:last-child{font-size:14px}
+  .touch .deal .price .now{font-size:clamp(34px,6.4vh,46px)}.touch .deal .price .was{font-size:15px}
+  .touch .deal .inst{margin:4px 0 8px;font-size:11px}
+  .touch .deal .btn{min-height:44px;font-size:15px}
+  .touch .ftxt h2{font-size:clamp(26px,5.4vh,36px)}.touch .ftxt p{font-size:13.5px;margin:6px 0 10px}
+  .touch .ftxt .btn{min-height:46px}.touch .ftxt .ghost{min-height:40px;font-size:12px}
+}
+@media(max-height:520px){
+  .touch .offer .sub{font-size:12.5px;max-width:34ch}
+  .touch .seal{font-size:11px;padding:5px 8px}
+  .touch .deal li{padding:3px 2px}
+}
+@media(max-width:400px){.touch .ftxt .ghost{font-size:12px;padding:0 12px;white-space:nowrap}}
+@media(max-width:340px){.touch .ftxt .ghost{font-size:11px;padding:0 8px}}
+</style>
+<style>
+/* ===== desktop: telas baixas/estreitas (só ajustes de encaixe) ===== */
+html:not(.touch) .offer{transform-origin:0 50%}
+html:not(.touch) .s1head{transform-origin:0 0}
+html:not(.touch) .spec.l{transform-origin:100% 0}html:not(.touch) .spec.r{transform-origin:0 0}
+html:not(.touch) .steps{transform-origin:100% 50%}
+html:not(.touch) .ptxt{transform-origin:0 100%;width:min(620px,46vw)}
+html:not(.touch) .pidx{transform-origin:100% 100%}
+html:not(.touch) .ftxt{transform-origin:50% 100%}
+html:not(.touch) .dock{transform-origin:50% 100%}
+html:not(.touch) .info,html:not(.touch) footer{zoom:var(--up,1)}
+html:not(.touch) .print{left:max(62%,calc(46vw + 40px + min(180px,15vw)))}
+html:not(.touch) .veil{display:flex;align-items:center;justify-content:center;padding:74px 16px 16px}
+.top{transition:background .3s}
+html:not(.touch) .top.solid{background:#06060bf2;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 #ffffff12}
+</style>
+<footer>
+  <div class="wrap">
+    <div><img src="assets/logo-supercarros.svg" alt="Super Carros" width="177" height="54"><p>Av. das Hortênsias, 4635, Carniel, Gramado/RS · Diariamente das 9h às 18h</p><p>WhatsApp: (54) 98140-0063</p></div>
+    <div><p><a href="https://www.instagram.com/supercarros/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@supercarrosgramado" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.facebook.com/salaosupercarros" target="_blank" rel="noopener">Facebook</a></p></div>
+    <!-- CRÉDITOS (recolocar antes do tráfego pago): Imagens 3D ilustrativas do Porsche Boxster S da Super Carros. Modelo 3D base: “2019 Porsche 718 Boxster T” por tangwang920 (Sketchfab), licença CC BY 4.0, modificado. Mapa: dados © colaboradores do OpenStreetMap (ODbL), rota calculada com OSRM. -->
+  </div>
+</footer>
+<div class="dock glass" id="dock" aria-hidden="true">
+  <div class="d"><span class="lbl">Total avulso</span><br><span class="was">R$594</span></div><span class="sep d"></span>
+  <div class="d"><span class="lbl">Combo Master · 4x R$74,25 sem juros</span><br><span class="now">R$297</span></div>
+  <div class="m"><b>R$297</b><small>de R$594 · 4x R$74,25</small></div>
+  <a class="btn" data-short="Quero meu combo" href="https://www.supercarros.com.br/ingressos/combos/combo-master" tabindex="-1">Quero meu Combo Master</a>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a=0,b=1)=>Math.min(Math.max(v,a),b);
+const seg=(p,a,b)=>clamp((p-a)/(b-a));
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const smooth=t=>{t=clamp(t);return t*t*t*(t*(6*t-15)+10)};
+const lerp=(a,b,t)=>a+(b-a)*t;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mob=()=>innerWidth<=820;
+/* comportamento de toque (celular): paradas, suavização, revelação por tempo. Desktop com mouse nunca entra aqui. */
+const TOUCH=innerWidth<=820; // telas largas (tablet, celular deitado) usam a experiência do desktop, ajustada à altura
+document.documentElement.classList.toggle('touch',TOUCH);
+const probe=document.getElementById('vhprobe');
+let VW=innerWidth, VH=probe.offsetHeight||innerHeight;
+const IH=()=>TOUCH?VH:innerHeight;
+document.documentElement.style.setProperty('--svh',VH+'px');
+const conn=navigator.connection||{}; const LITE=TOUCH&&(conn.saveData||/(^|-)(2g|3g)$/.test(conn.effectiveType||''));
+
+/* ---------- frames ---------- */
+const FR={}; const fsrc=i=>`${TOUCH?'frames-m':'frames'}/f_${String(i).padStart(3,'0')}.webp?v=5`;
+function loadRange(a,b,first){
+  const order=[first]; for(const st of (LITE?[]:[8,4,2,1])) for(let i=a;i<=b;i+=st) if(!order.includes(i)) order.push(i);
+  if(LITE&&!order.includes(b)) order.push(b);
+  let k=0; const next=()=>{ if(k>=order.length) return; const i=order[k++]; if(FR[i]){next();return;} const im=new Image(); im.decoding='async';
+    im.onload=()=>{FR[i]=im; dirty=true; requestFrame(); next();}; im.onerror=next; im.src=fsrc(i); };
+  for(let n=0;n<5;n++) next();
+}
+function near(i,a,b){ if(FR[i]) return FR[i]; for(let d=1;d<=b-a;d++){ if(FR[i-d]&&i-d>=a) return FR[i-d]; if(FR[i+d]&&i+d<=b) return FR[i+d]; } return null; }
+
+/* ---------- canvases ---------- */
+function fit(cv){ const dpr=Math.min(devicePixelRatio||1,TOUCH?1.5:2); cv.width=Math.round(innerWidth*dpr); cv.height=Math.round(IH()*dpr); cv._d=dpr; cv._key=''; }
+function box(x,y,s){ const W=innerWidth,H=IH(), base=Math.min(W,H)*(mob()?1:0.98)*s; return {cx:W/2+x*W, cy:H/2+y*H, base}; }
+const fadeCv=document.createElement('canvas'); let _fg=null,_fs=0;
+function fadeGrad(tc,S){ if(_fs!==S){ _fg=tc.createLinearGradient(0,0,0,S); _fg.addColorStop(0,'#000'); _fg.addColorStop(.86,'#000'); _fg.addColorStop(.99,'#0000'); _fg.addColorStop(1,'#0000'); _fs=S; } return _fg; }
+function drawCar(cv,im,{x=0,y=0,s=1,o=1}){
+  const b=box(x,y,s); cv._box=b;
+  if(TOUCH){ // celular: frame já vem com a borda esfumada; só redesenha se algo mudou
+    const key=(im&&im.src)+'|'+b.cx.toFixed(1)+'|'+b.cy.toFixed(1)+'|'+b.base.toFixed(1)+'|'+o.toFixed(3); if(cv._key===key) return; cv._key=key;
+    const c=cv.getContext('2d'), d=cv._d; c.clearRect(0,0,cv.width,cv.height); if(!im||o<=0) return;
+    c.globalAlpha=o; c.drawImage(im,(b.cx-b.base/2)*d,(b.cy-b.base/2)*d,b.base*d,b.base*d); c.globalAlpha=1; return; }
+  const c=cv.getContext('2d'); c.clearRect(0,0,cv.width,cv.height); if(!im||o<=0) return;
+  const d=cv._d, S=Math.round(b.base*d);
+  // suaviza a borda do quadro (a sombra do carro era cortada em linha reta embaixo)
+  const t=fadeCv; if(t.width!==S){t.width=S;t.height=S;} const tc=t.getContext('2d');
+  tc.globalCompositeOperation='source-over'; tc.clearRect(0,0,S,S); tc.drawImage(im,0,0,S,S);
+  tc.globalCompositeOperation='destination-in'; tc.fillStyle=fadeGrad(tc,S); tc.fillRect(0,0,S,S);
+  c.globalAlpha=o; c.drawImage(t,(b.cx-b.base/2)*d,(b.cy-b.base/2)*d); c.globalAlpha=1;
+}
+/* câmera do Blender (frames 73-96: de cima para trás do carro), reproduzida para desenhar a estrada no mesmo ângulo */
+function camAt(f){ const t=smooth((clamp(f,73,96)-73)/23), el=lerp(89.5,36,t)*Math.PI/180, d=lerp(8.8,9.6,t);
+  const T=[lerp(0,0.9,t),0,lerp(.55,.4,t)]; const C=[T[0]-d*Math.cos(el),0,T[2]+d*Math.sin(el)];
+  let F=[T[0]-C[0],T[1]-C[1],T[2]-C[2]]; const n=Math.hypot(...F); F=F.map(v=>v/n);
+  let R=[F[1]*1-F[2]*0, F[2]*0-F[0]*1, 0]; const rn=Math.hypot(...R); R=R.map(v=>v/rn);
+  const U=[R[1]*F[2]-R[2]*F[1], R[2]*F[0]-R[0]*F[2], R[0]*F[1]-R[1]*F[0]];
+  return {C,F,R,U}; }
+function proj(cam,b,P){ const d=[P[0]-cam.C[0],P[1]-cam.C[1],P[2]-cam.C[2]];
+  const zc=d[0]*cam.F[0]+d[1]*cam.F[1]+d[2]*cam.F[2]; if(zc<.05) return null;
+  const xc=d[0]*cam.R[0]+d[1]*cam.R[1]+d[2]*cam.R[2], yc=d[0]*cam.U[0]+d[1]*cam.U[1]+d[2]*cam.U[2];
+  const fp=b.base*50/36; return [b.cx+xc/zc*fp, b.cy-yc/zc*fp]; }
+function drawRoad(cv,f,b,scroll,o){
+  if(TOUCH){ const key=f+'|'+(Math.round(((scroll%8.5)+8.5)%8.5*20))+'|'+b.cx.toFixed(1)+'|'+b.cy.toFixed(1)+'|'+b.base.toFixed(1)+'|'+(o>0); cv.style.opacity=o; if(cv._key===key) return; cv._key=key; }
+  const c=cv.getContext('2d'), dpr=cv._d; c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,innerWidth,IH()); cv.style.opacity=o; if(o<=0) return;
+  const cam=camAt(f), x0=-6, x1=400, hw=3.4;
+  const q=(x,y)=>proj(cam,b,[x,y,0]);
+  const a=q(x0,-hw),bb=q(x0,hw),cc=q(x1,hw),dd=q(x1,-hw); if(!a||!bb||!cc||!dd) return;
+  const g=c.createLinearGradient(0,Math.max(a[1],bb[1]),0,Math.min(cc[1],dd[1]));
+  g.addColorStop(0,'#5a1fa8'); g.addColorStop(.55,'#35228f'); g.addColorStop(1,'#06060b');
+  c.fillStyle=g; c.beginPath(); c.moveTo(...a); c.lineTo(...bb); c.lineTo(...cc); c.lineTo(...dd); c.closePath(); c.fill();
+  const quad=(xa,xb,ya,yb)=>{ const p=[q(xa,ya),q(xa,yb),q(xb,yb),q(xb,ya)]; if(p.some(v=>!v)) return; c.beginPath(); c.moveTo(...p[0]); for(const v of p.slice(1)) c.lineTo(...v); c.closePath(); c.fill(); };
+  c.fillStyle='#dcc8ffd9'; quad(x0,x1,hw-.32,hw-.16); quad(x0,x1,-hw+.16,-hw+.32);
+  const L=3, G=5.5, off=((scroll%(L+G))+(L+G))%(L+G);
+  for(let x=x0-off; x<120; x+=L+G){ c.fillStyle=`rgba(255,255,255,${clamp(1-(x-10)/110)*.95})`; quad(x,x+L,-.09,.09); }
+  // névoa no horizonte
+  const hz=q(x1,0); if(hz){ const fg=c.createLinearGradient(0,hz[1]-20,0,hz[1]+IH()*.1); fg.addColorStop(0,'#06060b'); fg.addColorStop(1,'#06060b00'); c.fillStyle=fg; c.fillRect(0,0,innerWidth,hz[1]+IH()*.1); }
+}
+
+/* ---------- elementos ---------- */
+const exp=$('#exp'), car=$('#car'), road=$('#road'), band=$('#band'), rings=$('#rings'), leads=$('#leads');
+const scenes=$$('#exp .scene'), specs=$$('.spec');
+const mani=$('#maniText'), maniLead=$('#maniLead'), steps=$$('.step'), routeDraw=$('#routeDraw'), routeB=$('#routeB');
+const mapbg=$('#mapbg'), veil=$('#veil'), endPin=$('#endPin'), endTxt=$('#endTxt');
+const navs=$$('.top nav a[data-k]'), offerEl=$('.offer');
+mani.innerHTML=mani.textContent.trim().split(/\s+/).map(w=>`<span>${w}</span>`).join(' ');
+const words=[...mani.children]; words.forEach((w,i)=>w.style.setProperty('--i',i));
+specs.forEach((e,i)=>e.style.setProperty('--i',i)); steps.forEach((e,i)=>e.style.setProperty('--i',i));
+const RL=routeDraw.getTotalLength(); for(const r of [routeDraw,routeB]){ r.style.strokeDasharray=RL; r.style.strokeDashoffset=RL; }
+const IMGS=[
+ ['assets/stack/ia_01_estrada.webp','16/9'],['assets/stack/ia_02_hortensias.webp','3/2'],['assets/stack/ia_03_volante.webp','16/9'],
+ ['assets/stack/ia_04_contagiros.webp','3/2'],['assets/stack/ia_05_escape.webp','3/2'],['assets/stack/ia_06_serra.webp','16/9'],
+ ['assets/stack/ia_07_ronco.webp','16/9'],['assets/stack/ia_08_chave.webp','3/2'],['assets/stack/ia_09_gramado.webp','16/9'],
+ ['assets/stack/ia_10_curva.webp','3/4'],['assets/stack/ia_11_carro_estrada.webp','16/9']];
+const FALLBACK=['assets/render-estrada.webp','assets/car-headlight.webp','assets/car-interior.webp','assets/car-wheel.webp','assets/car-rear.webp','assets/render-final.webp','assets/car-side.webp','assets/foto-estudio.webp','assets/salao-clientes.webp','assets/sim-f1.webp','assets/car-front34.webp','assets/render-estudio.webp'];
+const TGT=[[-.34,-.26],[.33,-.24],[-.38,.2],[.36,.22],[-.12,-.36],[.14,.36],[-.42,-.02],[.42,0],[.16,-.36],[-.16,.37],[.3,-.02]];
+const cardsEl=$('#cards');
+const cards=IMGS.map(([src,ar],i)=>{ const f=document.createElement('figure'); f.style.setProperty('--ar',ar);
+  f.style.setProperty('--w',ar==='3/2'||ar==='16/9'?'clamp(170px,20vw,300px)':'clamp(120px,13vw,210px)');
+  const im=new Image(); im.alt=''; im.loading='lazy'; im.src=src; im.onerror=()=>{im.onerror=null; im.src=FALLBACK[i];}; f.appendChild(im); cardsEl.appendChild(f); return f; });
+
+/* linha do tempo
+   0.00-0.06 oferta | 0.06-0.20 câmera sobe (1→72) | 0.20-0.40 inclusos | 0.40-0.45 saída
+   0.45-0.65 manifesto | 0.66-0.73 câmera desce atrás do carro (73→96) | 0.73-0.90 passos | 0.90-1 cartão em vidro */
+/* faixa da oferta: desce da esquerda para a direita passando atrás do carro, sem cruzar o texto */
+let hbCache=null;
+function heroBand(W,H,m){
+  const key=W+'x'+H; if(hbCache&&hbCache.k===key) return hbCache;
+  const or=offerEl.getBoundingClientRect(), b=heroCarBox(W,H,m); let a,t,x=b.cx,y=b.cy+b.base*.05;
+  if(m){ t=Math.min(H*.16,b.base*.3); a=24; const lim=or.bottom+10;
+    while(a>4 && (y-x*Math.tan(a*Math.PI/180)-t/2/Math.cos(a*Math.PI/180))<lim) a-=1;
+    while((y-x*Math.tan(a*Math.PI/180)-t/2/Math.cos(a*Math.PI/180))<lim && t>50) t-=4; }
+  else { t=Math.min(H*.3,b.base*.34); const xr=textRight()+28, yt=or.top+10, x0=x;
+    const low=(aa,dx)=>y-(x0+dx-xr)*Math.tan(aa*Math.PI/180)+t/2/Math.cos(aa*Math.PI/180);
+    found: for(a=36;a<=64;a++){ for(const f of [0,.06,.12,.18]){ if(low(a,f*b.base)<=yt){ x=x0+f*b.base; break found; } } } if(a>64) a=64; }
+  hbCache={k:key,x,y,a,t}; return hbCache;
+}
+function heroCarBox(W,H,m){ // mesma conta do carro na oferta (tA=0)
+  if(m){ const ob=offerEl.getBoundingClientRect().bottom, av=Math.max(H-ob,120), mn=Math.min(W,H), s0=clamp(av*1.55/mn,.5,.86);
+    return {cx:W/2, cy:(ob+H)/2, base:mn*s0}; }
+  const hc=heroCar(W,H), x0=hc.x0, s0=hc.s0;
+  return {cx:W/2+x0*W, cy:H/2+.05*H, base:Math.min(W,H)*.98*s0};
+}
+function textRight(){ let r=0; for(const c of offerEl.children) r=Math.max(r,c.getBoundingClientRect().right); return r; }
+function heroCar(W,H){ const tr=textRight()+28, wr=W-tr-12; const base=Math.min(wr*1.1, H*1.5), cx=tr+wr*.5;
+  return {x0:(cx-W/2)/W, s0:base/(Math.min(W,H)*.98)}; }
+/* itens do combo posicionados em volta do carro visto de cima */
+function placeSpecs(){ if(!car._box) return; const {cx,cy,base}=car._box, W=innerWidth, H=IH(), gap=base*.27;
+  const head=document.querySelector('.s1head').getBoundingClientRect(), minTop=88, maxBot=H-DOCKSP; const k=SPECK;
+  const colBot={l:0,r:0};
+  [...specs].sort((a,b)=>(b.classList.contains('t')?1:0)-(a.classList.contains('t')?1:0)).forEach(e=>{ const l=e.classList.contains('l'), t=e.classList.contains('t'), h=e.offsetHeight*k, kk=l?'l':'r';
+    let top=t?cy-14-h:cy+14;
+    if(t) top=Math.max(top, l?Math.max(minTop,head.bottom+18):minTop);
+    else top=Math.max(Math.min(top, maxBot-h), colBot[kk]+14);
+    colBot[kk]=top+h;
+    e.style.top=top+'px';
+    if(l){ e.style.right=(W-(cx-gap))+'px'; e.style.left='auto'; } else { e.style.left=(cx+gap)+'px'; e.style.right='auto'; } }); }
+function expP(){ const r=exp.getBoundingClientRect(); return clamp(-r.top/(exp.offsetHeight-IH())); }
+/* leitura no celular: cada cena liga num limiar e só desliga um pouco antes (histerese) */
+const READ={s1:[.25,.405],s2:[.50,.64],s3:[.765,.905]}, readOn={};
+function readState(id,p){ const [a,b]=READ[id], h=.03, on=readOn[id]?(p>a-h&&p<b+h):(p>a&&p<b); readOn[id]=on; return on; }
+function showScene(i,o){ const s=scenes[i]; s.style.opacity=o; s.classList.toggle('on',o>0.02); }
+function render(p){
+  const m=mob(), W=innerWidth, H=IH();
+  let tA=ease(seg(p,.06,.2)); if(TOUCH&&reduce) tA=tA>.5?1:0;
+  let frame=Math.round(lerp(1,72,tA)), x,y,s,o=1;
+  if(m){ const ob=offerEl.getBoundingClientRect().bottom, av=Math.max(H-ob,120), mn=Math.min(W,H);
+    const s0=clamp(av*1.55/mn,.5,.86), y0=((ob+H)/2-H/2)/H; let y1=-.08, s1=.64;
+    if(TOUCH){ const tb=$('.s1head').getBoundingClientRect().bottom+8, sb=$('.sheet').getBoundingClientRect().top-8, avc=Math.max(sb-tb,120), bs=Math.min(avc*1.3,W*.95); s1=bs/mn; y1=((tb+sb)/2-H/2)/H; }
+    x=0; y=lerp(y0,y1,tA); s=lerp(s0,s1,tA); }
+  else { const hc=heroCar(W,H), x0=hc.x0;
+    x=lerp(x0,0,tA); y=lerp(.05,-.035,tA); s=lerp(hc.s0,.82,tA); }
+  const out=ease(seg(p,.4,.45)), back=seg(p,.65,.68); let tB=seg(p,.66,.73); if(TOUCH&&reduce) tB=tB>.5?1:0;
+  if(p>=.4&&p<.65){ s*=lerp(1,.7,out); o=1-out; }
+  if(p>=.65){ frame=Math.round(lerp(73,96,smooth(tB))); s=m?.92:1.1; y=m?-.09:-(.16*Math.min(W,H)*.98*1.1)/H; x=0; o=back;
+    if(TOUCH&&m){ const top=58, bot=$('.steps').getBoundingClientRect().top-6, av=Math.max(bot-top,140), bs=Math.min(av*.95/.56,W*1.1), mn=Math.min(W,H); s=bs/mn; y=((top+av/2)-(.665-.5)*bs-H/2)/H; } }
+  drawCar(car,frame>=73?near(frame,73,96):near(frame,1,72),{x,y,s,o});
+  drawRoad(road,frame>=73?frame:73,car._box,p*1400,p>=.65?seg(p,.67,.71):0);
+  // faixa vermelha (oferta/inclusos)
+  const roadW=m?W*.5:Math.min(W,H)*.42, hb=heroBand(W,H,m);
+  const bx=lerp(hb.x,car._box.cx,tA), by=lerp(hb.y,H/2,tA), rot=lerp(hb.a,90,tA), bh=lerp(hb.t,roadW,tA);
+  band.style.width=(Math.max(W,H)*2)+'px'; band.style.height=bh+'px';
+  band.style.transform=`translate(-50%,-50%) translate(${bx-W/2}px,${by-H/2}px) rotate(${rot}deg)`;
+  if(!m) placeSpecs();
+  band.style.opacity=p<.4?lerp(1,.22,tA):p<.45?.22*(1-out):0;
+  rings.style.opacity=(seg(p,.16,.22)*(1-seg(p,.38,.42))).toFixed(3);
+  // cenas
+  showScene(0,1-seg(p,.05,.09));
+  showScene(1,seg(p,.19,.22)*(1-seg(p,.38,.41)));
+  showScene(2,seg(p,.43,.46)*(1-seg(p,.64,.67)));
+  showScene(3,seg(p,.71,.74));
+  if(TOUCH){ // celular: conteúdo de leitura revela por tempo (CSS), não por pixel
+    scenes[1].classList.toggle('read',readState('s1',p)); scenes[2].classList.toggle('read',readState('s2',p));
+    const r3=readState('s3',p); scenes[3].classList.toggle('read',r3); mapbg.classList.toggle('drawn',r3);
+  } else {
+  const q1=seg(p,.21,.37);
+  specs.forEach((e,i)=>{ const on=q1>=i*.2+.02; e.classList.toggle('on',m?on&&(q1<(i+1)*.2+.02||i===3):on); e.classList.toggle('glass',m); });
+  drawLeads(p>=.19&&p<.41&&!m);
+  // manifesto
+  const q2=seg(p,.46,.63);
+  const lit=Math.round(seg(q2,0,.55)*words.length); words.forEach((w,i)=>w.classList.toggle('lit',i<lit));
+  maniLead.classList.toggle('on',q2>.6);
+  }
+  const q2c=seg(p,.42,.67);
+  cards.forEach((f,i)=>{ const t0=i/cards.length*.62, u=seg(q2c,t0,t0+.38);
+    if(u<=0||u>=1){ f.style.opacity=0; return; }
+    const e=ease(u), [tx,ty]=TGT[i], sc=lerp(.35,1.25,e);
+    f.style.opacity=(u<.3?clamp((u-.08)/.22):u>.8?(1-u)/.2:1)*(m?.7:1);
+    f.style.transform=`translate(-50%,-50%) translate(${tx*(m?1.15:1)*e*W}px,${ty*(m?1.2:1)*e*H}px) scale(${sc}) rotate(${(i%2?1:-1)*lerp(4,0,e)}deg)`;
+    f.style.zIndex=Math.round(u*100); });
+  // como funciona
+  mapbg.style.opacity=seg(p,.7,.74);
+  if(!TOUCH){
+  const q3=seg(p,.74,.89);
+  const k=Math.min(2,Math.floor(q3*3)); steps.forEach((e,i)=>e.classList.toggle('on',m?i===k:i<=k));
+  const rd=RL*(1-q3); routeDraw.style.strokeDashoffset=rd; routeB.style.strokeDashoffset=rd;
+  endPin.setAttribute('opacity',q3>.97?1:0); endTxt.setAttribute('opacity',q3>.97?1:0);
+  }
+  // cartão em vidro
+  const kv=seg(p,.9,.95);
+  const dl=veil.firstElementChild; const fitS=Math.min(TOUCH?1:UP,(H-(TOUCH?20:96))/(dl.offsetHeight||1));
+  veil.style.opacity=kv; if(!TOUCH) veil.style.setProperty('--b',(kv*16).toFixed(1)+'px'); veil.style.setProperty('--s',lerp(.92,1,ease(kv))*fitS);
+  veil.classList.toggle('on',kv>.02);
+  navs.forEach((a,i)=>a.classList.toggle('on',p>0&&p<1&&i===(p<.19?0:p<.42?1:p<.67?2:3)));
+  $('#prog').style.width=(seg(scrollY,0,document.documentElement.scrollHeight-innerHeight)*100)+'%';
+}
+function drawLeads(on){
+  if(!on||!car._box){ leads.innerHTML=''; return; }
+  const {cx,cy,base}=car._box; let h='';
+  const half=base*.13;
+  specs.forEach(e=>{ if(!e.classList.contains('on')) return; const k=e.querySelector('.k').getBoundingClientRect();
+    const left=e.classList.contains('l'), y=k.top+k.height/2;
+    const sx=left?k.right+12:k.left-12, ex=left?cx-half:cx+half;
+    h+=`<path d="M${sx} ${y} L${ex} ${y}"/><circle cx="${ex}" cy="${y}" r="4.5"/>`; });
+  leads.innerHTML=h;
+}
+/* ---------- prova social: foto que nasce dentro da outra ---------- */
+const prv=$('#prova'), phs=$$('.ph'), psteps=$$('.pstep'), pidx=$('#pidx');
+function provaP(){ const r=prv.getBoundingClientRect(); return clamp(-r.top/(prv.offsetHeight-IH())); }
+let pOpen=0, capT=0;
+function prova(p){
+  const r=prv.getBoundingClientRect(); if(r.top>IH()||r.bottom<0) return;
+  if(TOUCH) return; // celular: grade estática, sem animação
+  const n=phs.length;
+  if(TOUCH){ // celular: cada foto abre por tempo na sua parada; legenda troca quando a foto termina de abrir
+    const st=i=>i/(n-1); let k=0; for(let i=1;i<n;i++){ const th=i<=pOpen?st(i)-.22:st(i)-.15; if(p>=th) k=i; }
+    if(k!==pOpen){ pOpen=k; clearTimeout(capT); capT=setTimeout(()=>{ psteps.forEach((s,i)=>s.classList.toggle('on',i===pOpen)); pidx.textContent='0'+(pOpen+1); },reduce?0:560); }
+    phs.forEach((el,i)=>{ if(i===0) return; el.classList.toggle('open',i<=pOpen); el.classList.toggle('peek',i===pOpen+1&&p>=st(i)-.3); });
+    if(!psteps.some(s=>s.classList.contains('on'))) psteps[pOpen].classList.add('on');
+    return; }
+  const seg1=1/n;
+  const m=mob(), W=innerWidth, H=IH();
+  // janela pequena no centro-direita que cresce até tomar a tela
+  const ww=m?W*.62:Math.min(W*.28,420), wh=ww*1.2, wy=m?.36:.5; let wx=m?.5:.64;
+  if(!m){ let pr=0; psteps.forEach(e=>{ if(e.classList.contains('on')) pr=Math.max(pr,...[...e.children].map(c=>c.getBoundingClientRect().right)); }); wx=Math.min(Math.max(wx,(pr+40+ww/2)/W),(W-ww/2-24)/W); }
+  phs.forEach((el,i)=>{ const img=el.firstElementChild;
+    if(i===0){ el.style.clipPath='none'; img.style.setProperty('--z',lerp(1.08,1,seg(p,0,seg1))); return; }
+    const a=(i-.62)*seg1, b=i*seg1, t=seg(p,a,b), e=smooth(t);
+    if(p<a-.04){ el.style.clipPath='inset(50% 50% 50% 50%)'; return; }
+    // retângulo: de janela (t=0) a tela inteira (t=1); antes de a, janela aparece pequena
+    const appear=seg(p,a-.06,a);
+    const cw=lerp(ww*lerp(.4,1,smooth(appear)),W,e), ch=lerp(wh*lerp(.4,1,smooth(appear)),H,e);
+    const cx=lerp(wx*W,W/2,e), cy=lerp(wy*H,H/2,e);
+    const top=cy-ch/2, left=cx-cw/2;
+    el.style.clipPath=`inset(${top}px ${W-left-cw}px ${H-top-ch}px ${left}px round ${lerp(14,0,e)}px)`;
+    img.style.setProperty('--z',lerp(1.35,1.02,e)); });
+  const cur=Math.min(n-1,Math.floor(p/seg1+.38));
+  psteps.forEach((s,i)=>s.classList.toggle('on',i===cur)); pidx.textContent='0'+(cur+1);
+}
+/* ---------- palco final ---------- */
+const finEl=$('#fin'), car2=$('#car2'), ftxt=$('#ftxt'), band2=$('#band2');
+let finLoaded=false;
+function finBox(){ const W=innerWidth,H=IH(),m=mob(); const tt=ftxt.offsetTop, top=m?62:76, av=Math.max(tt-top,140);
+  const base=Math.min(av*.92/0.36, W*(m?1.25:.95)); return {cy:top+av*.52, base, s:base/(Math.min(W,H)*(m?1:.98))}; }
+function finP(){ const r=finEl.getBoundingClientRect(); return clamp(-r.top/(finEl.offsetHeight-IH())); }
+function fin(p){
+  const r=finEl.getBoundingClientRect();
+  if(!finLoaded && r.top<IH()*3){ finLoaded=true; loadRange(101,172,101); }
+  if(r.top>IH()||r.bottom<0) return;
+  let t=ease(seg(p,0,.72)); if(TOUCH&&reduce) t=t>.5?1:0; const f=Math.round(lerp(101,172,t)), m=mob(), H=IH();
+  const fb=finBox(), W=innerWidth; drawCar(car2,near(f,101,172),{x:0,y:(fb.cy-H/2)/H,s:fb.s*lerp(.5,1,smooth(seg(t,.35,1))),o:1});
+  ftxt.style.opacity=seg(p,.7,.85); ftxt.style.transform=`translateY(${lerp(24,0,seg(p,.7,.85))}px)`;
+  const tb=ease(seg(p,.12,.72)), rw=m?W*.5:Math.min(W,H)*.42;
+  band2.style.width=(Math.max(W,H)*1.9)+'px'; band2.style.height=lerp(rw,Math.min(H*.24,fb.base*.34),tb)+'px';
+  band2.style.transform=`translate(-50%,-50%) translate(0px,${fb.cy+fb.base*.06-H/2}px) rotate(${lerp(90,-8,tb)}deg)`;
+}
+const dock=$('#dock'), topEl=$('.top');
+function sticky(){ const ep=expP(), er=exp.getBoundingClientRect(), fr=finEl.getBoundingClientRect(), H=IH();
+  const inExp=er.bottom>H*.5; const veilOn=inExp&&ep>.895; const finTxt=fr.top<H*.2&&fr.bottom>H*.4&&clamp(-fr.top/(finEl.offsetHeight-H))>.62;
+  if(!TOUCH){ const cov=[er,prv.getBoundingClientRect(),fr].some(r=>r.top<=1&&r.bottom>=H-2); topEl.classList.toggle('solid',!cov); }
+  if(TOUCH){ updateDots(er); const inFin=fr.top<=1&&fr.bottom>=H-2; topEl.classList.toggle('off',!(er.bottom>H*.5||inFin)); }
+  const show=(ep>.075||!inExp)&&!veilOn&&!finTxt; dock.classList.toggle('show',show); dock.setAttribute('aria-hidden',!show);
+  dock.querySelector('.btn').tabIndex=show?0:-1; }
+function stickyOld(){ const fr=finEl.getBoundingClientRect(), ep=expP(); }
+navs.forEach((a,i)=>a.addEventListener('click',ev=>{ ev.preventDefault();
+  if(i===4){ scrollTo({top:prv.offsetTop,behavior:reduce?'auto':'smooth'}); return; }
+  const at=[0,.32,.58,.82][i]; scrollTo({top:exp.offsetTop+at*(exp.offsetHeight-IH()),behavior:reduce?'auto':'smooth'}); }));
+document.querySelectorAll('.btn').forEach(b=>{ const t=b.textContent.trim(), sh=b.dataset.short; b.setAttribute('aria-label',t);
+  const roll=(x,c)=>`<span class="t ${c}" aria-hidden="true"><span>${x}</span><span>${x}</span></span>`; b.innerHTML=sh?roll(t,'f')+roll(sh,'s'):roll(t,''); });
+/* ---------- laço de quadros: no celular a animação persegue o scroll (suavizada); no desktop K=1 = igual ao scroll ---------- */
+const K=TOUCH&&!reduce?.14:1;
+const E={t:0,s:0}, PV={t:0,s:0}, FN={t:0,s:0};
+let raf=0, dirty=true, first=true;
+function step(o,t){ o.t=t; if(first) o.s=t; else o.s+=(t-o.s)*K; if(Math.abs(o.t-o.s)<.0004) o.s=o.t; return o.s!==o.t; }
+function tick(){ raf=0;
+  const a=step(E,expP()), b=step(PV,provaP()), c=step(FN,finP()); first=false;
+  render(E.s); prova(PV.s); fin(FN.s); sticky(); dirty=false;
+  if(a||b||c) raf=requestAnimationFrame(tick); }
+function requestFrame(){ if(!raf) raf=requestAnimationFrame(tick); }
+addEventListener('scroll',requestFrame,{passive:true});
+
+/* ---------- paradas (celular) ---------- */
+const STOPS={exp:[0,.30,.555,.82,1],fin:[1]};
+const DOTN=['Oferta','O que está incluso','Por que','Como funciona','Cartão do combo'];
+const dotsEl=$('#dots'), hint=$('#hint'); let stopEls=[];
+function placeStops(){ stopEls.forEach(e=>e.remove()); stopEls=[];
+  if(!TOUCH) return;
+  for(const [id,list] of Object.entries(STOPS)){ const sec=document.getElementById(id), span=sec.offsetHeight-IH();
+    list.forEach(p=>{ const d=document.createElement('i'); d.className='stop'; d.setAttribute('aria-hidden','true'); d.style.top=Math.round(p*span)+'px'; sec.appendChild(d); stopEls.push(d); }); } }
+function stopY(id,p){ const sec=document.getElementById(id); return sec.offsetTop+Math.round(p*(sec.offsetHeight-IH())); }
+if(TOUCH){
+  dotsEl.innerHTML=STOPS.exp.map((p,i)=>`<button type="button" aria-label="Etapa ${i+1} de 5: ${DOTN[i]}"><i></i></button>`).join('');
+  [...dotsEl.children].forEach((b,i)=>b.addEventListener('click',()=>scrollTo({top:stopY('exp',STOPS.exp[i]),behavior:reduce?'auto':'smooth'})));
+  if(scrollY>30) hint.classList.add('gone');
+}
+function updateDots(er){ const show=er.top<IH()*.5&&er.bottom>IH()*.5; dotsEl.classList.toggle('show',show);
+  let best=0,bd=9; STOPS.exp.forEach((p,i)=>{ const d=Math.abs(E.s-p); if(d<bd){bd=d;best=i;} });
+  [...dotsEl.children].forEach((b,i)=>{ b.classList.toggle('on',i===best); if(i===best) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current'); });
+  if(scrollY>30) hint.classList.add('gone'); }
+/* celular: paginação por direção. Um gesto curto (8% da tela) já leva à próxima parada no sentido do dedo;
+   nunca puxa de volta para a parada anterior depois de um gesto real. Fora das cenas, a rolagem é livre. */
+let touching=false, idleT=0, lastStop=null, tStartY=0, gStartY=0;
+function allStops(){ const a=[]; for(const [id,list] of Object.entries(STOPS)) list.forEach(p=>a.push(Math.round(stopY(id,p)))); return a.sort((x,y)=>x-y); }
+function settle(){ if(!TOUCH||touching) return;
+  const y=scrollY, H=IH(), st=allStops(); if(!st.length) return;
+  const near=st.reduce((b,v)=>Math.abs(v-y)<Math.abs(b-y)?v:b,st[0]);
+  if(Math.abs(near-y)<4){ lastStop=near; return; }
+  // fora da faixa das cenas (avaliações, informações): rolagem livre
+  const inScene=Object.entries(STOPS).some(([id,l])=>y>=stopY(id,l[0])-H*.5&&y<=stopY(id,l[l.length-1])+H*.35);
+  if(!inScene){ lastStop=null; return; }
+  let target=near;
+  if(lastStop===null){ const d=Math.sign(y-gStartY)||1, fw=st.filter(v=>d>0?v>=y:v<=y).sort((a,b)=>Math.abs(a-y)-Math.abs(b-y))[0];
+    if(fw===undefined||Math.abs(fw-y)>H*.6){ return; } target=fw; }
+  if(lastStop!==null && Math.abs(y-lastStop)>H*.08){
+    const dir=Math.sign(y-lastStop);
+    const ahead=st.filter(v=>dir>0?v>lastStop+2:v<lastStop-2);
+    const nxt=dir>0?ahead.find(v=>v>=y-2):ahead.reverse().find(v=>v<=y+2);
+    if(nxt!==undefined && Math.abs(nxt-y)<H*1.9) target=nxt; else { lastStop=null; return; } // saiu da cena: rolagem livre
+  }
+  if(Math.abs(target-y)<4){ lastStop=target; return; }
+  lastStop=target; scrollTo({top:target,behavior:reduce?'auto':'smooth'}); }
+if(TOUCH){
+  addEventListener('touchstart',e=>{touching=true;gStartY=scrollY;clearTimeout(idleT);},{passive:true});
+  addEventListener('touchend',()=>{touching=false; clearTimeout(idleT); idleT=setTimeout(settle,220);},{passive:true});
+  addEventListener('scroll',()=>{ if(touching) return; clearTimeout(idleT); idleT=setTimeout(settle,120); },{passive:true});
+  addEventListener('load',()=>{ const st=allStops(); lastStop=st.reduce((b,v)=>Math.abs(v-scrollY)<Math.abs(b-scrollY)?v:b,st[0]); });
+}
+/* ---------- tamanho de tela: no celular, ignora a barra do navegador (só a altura mudou) ---------- */
+/* desktop: cada bloco encolhe só o necessário para caber na tela (telas baixas/estreitas) */
+let DOCKSP=104, SPECK=1, UP=1;
+function deskFit(){ if(TOUCH) return; const W=innerWidth, H=IH(); UP=clamp(Math.min(W/1600,H/900),1,1.5); document.documentElement.style.setProperty('--up',UP.toFixed(3));
+  const sc=(el,k)=>{ k=Math.min(k,UP); el.style.scale=Math.abs(k-1)>.001?k.toFixed(3):''; return k; };
+  const dk=sc(dock,clamp(H/720,.8,9)); DOCKSP=Math.round(16+dock.offsetHeight*dk+14);
+  // oferta (hero): conteúdo entre o cabeçalho e a base
+  const ch=[...offerEl.children].filter(c=>c.offsetParent), c0=ch[0], c1=ch[ch.length-1];
+  if(c0){ const need=c1.offsetTop+c1.offsetHeight-c0.offsetTop+24, av=H-84-(H<640?16:56); sc(offerEl,clamp(av/need,.5,9)); }
+  const cue=$('.cue'); if(cue) cue.style.display=H<640?'none':'';
+  // inclusos: as duas colunas de itens cabem entre o topo e o rodapé fixo
+  sc(specs[0],1); specs.forEach(e=>e.style.scale=''); const col={l:0,r:0};
+  specs.forEach(e=>{ col[e.classList.contains('l')?'l':'r']+=e.offsetHeight+14; });
+  const hd=$('.s1head'); hd.style.scale=''; const hb=96+hd.offsetHeight*sc(hd,clamp((H-DOCKSP-110)/(hd.offsetHeight||1),.6,9))+18;
+  SPECK=clamp(Math.min((H-DOCKSP-88)/(col.r||1),(H-DOCKSP-hb)/(col.l||1)),.5,9); SPECK=Math.min(SPECK,UP); specs.forEach(e=>sc(e,SPECK));
+  // como funciona: passos centralizados no espaço livre
+  const st=$('.steps'), avS=H-DOCKSP-84, ks=sc(st,clamp(avS/(st.offsetHeight||1),.5,9));
+  st.style.top=Math.round(84+avS/2)+'px'; st.style.translate='0 -50%';
+  const mn=$('.mani'); sc(mn,clamp((H-84-DOCKSP)/(mn.offsetHeight||1),.55,1));
+  // avaliações e final
+  const pt=$('.ptxt'); let ph=0; pt.querySelectorAll('.pstep').forEach(e=>ph=Math.max(ph,e.offsetHeight));
+  const pb=parseFloat(getComputedStyle(pt).bottom)||120, kp=clamp((H-pb-84)/(ph||1),.5,9); sc(pt,kp); sc($('.pidx'),clamp(H/760,.6,9));
+  const fx=$('.ftxt'); sc(fx,clamp((H*.5)/(fx.offsetHeight||1),.6,9));
+}
+function relayout(){ VW=innerWidth; VH=probe.offsetHeight||innerHeight; document.documentElement.style.setProperty('--svh',VH+'px');
+  deskFit(); hbCache=null; fit(car); fit(road); fit(car2); placeStops(); first=true; requestFrame(); }
+addEventListener('resize',()=>{ if((innerWidth<=820)!==TOUCH){ location.reload(); return; } if(TOUCH&&innerWidth===VW) return; relayout(); });
+addEventListener('orientationchange',()=>setTimeout(relayout,250));
+deskFit(); fit(car); fit(road); fit(car2); placeStops(); loadRange(1,72,1); loadRange(73,96,96); requestFrame();
+document.fonts&&document.fonts.ready.then(()=>{deskFit();hbCache=null;first=true;requestFrame();});
+}
+</script>
+</body>
+</html>
